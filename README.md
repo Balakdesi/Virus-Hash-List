@@ -21,29 +21,6 @@ This repository solves that engineering bottleneck. It provides a highly concent
 ## 🚀 Implementation Guide
 Because this is a pure text file with no CSV bloat, you can load the entire 1.4 million hash list into a Python `set` in under 1 second. 
 
-**Example: Python O(1) Lookup Implementation**
-```python
-import hashlib
-
-def load_threat_matrix(filepath):
-    """Loads 1.44 Million hashes into RAM instantly."""
-    print("Loading ThreatMatrix...")
-    with open(filepath, "r") as f:
-        # Using a set() provides O(1) lookup speeds
-        return set(line.strip().lower() for line in f if line.strip())
-
-def scan_file(file_path, threat_database):
-    """Calculates MD5 and cross-references the database."""
-    md5_hash = hashlib.md5()
-    with open(file_path, "rb") as f:
-        for byte_block in iter(lambda: f.read(4096), b""):
-            md5_hash.update(byte_block)
-            
-    file_fingerprint = md5_hash.hexdigest()
-    
-    if file_fingerprint in threat_database:
-        return "[CRITICAL] Known Malware Signature Detected!"
-    return "[CLEAN] File not found in database."
 
 # Execution
 KNOWN_THREATS = load_threat_matrix("14lk41791_hashes.txt")
